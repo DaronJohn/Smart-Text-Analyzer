@@ -3,6 +3,18 @@ from textblob import TextBlob
 import pandas as pd
 from collections import Counter
 import re
+import nltk
+
+@st.cache_resource
+def ensure_nltk_corpora():
+    packages = ["punkt", "punkt_tab", "brown", "wordnet", "averaged_perceptron_tagger_eng", "conll2000", "movie_reviews"]
+    for pkg in packages:
+        try:
+            nltk.download(pkg, quiet=True)
+        except Exception:
+            pass
+
+ensure_nltk_corpora()
 
 # ──────────────────────────────────────────────
 # Page config
